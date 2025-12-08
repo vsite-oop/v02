@@ -2,32 +2,24 @@
 #include <format>
 #include "app.h"
 
-using namespace vsite::oop::v2;
-
-std::string to_hex(int n) {
-    return std::format("{:02X}", n);
+std::string to_hex(uint32_t n) {
+    return std::format("{:X}", n);
 }
 
-int main() {
-    double r_val, g_val, b_val;
+int main()
+{
+    std::cout << "Unesite RGB komponente boje (vrijednosti od 0 do 1):\n";
 
-    std::cout << "Unesite RGB komponente (0 ili 1):\n";
-    std::cin >> r_val >> g_val >> b_val;
+    double r, g, b;
+    std::cout << "R: ";
+    std::cin >> r;
+    std::cout << "G: ";
+    std::cin >> g;
+    std::cout << "B: ";
+    std::cin >> b;
 
-    color c;
-    c.set_red(r_val);
-    c.set_green(g_val);
-    c.set_blue(b_val);
+    vsite::oop::v2::color c(r, g, b);
 
-    int R = static_cast<int>(c.get_red() * 255);
-    int G = static_cast<int>(c.get_green() * 255);
-    int B = static_cast<int>(c.get_blue() * 255);
-
-    std::cout << "RGB vrijednost boje je: #"
-        << to_hex(R)
-        << to_hex(G)
-        << to_hex(B)
-        << "\n";
-
-    return 0;
+    std::cout << std::format("RGB vrijednost boje je: #{}\n",
+        to_hex(c.get_color_ref()));
 }
